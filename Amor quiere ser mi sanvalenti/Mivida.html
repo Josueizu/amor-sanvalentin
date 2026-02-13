@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lissette 💖 Mi San Valentín</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    text-align:center;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+}
+
+.contenedor{
+    max-width:500px;
+}
+
+.imagen-romantica{
+    width:100%;
+    max-width:250px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+    margin-bottom:20px;
+    animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+h1{font-size:26px;margin:10px 0;}
+p{font-size:16px;margin:6px 0;}
+h2{font-size:18px;margin-top:15px;}
+
+.botones{
+    position:relative;
+    margin-top:20px;
+    height:120px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#si{
+    background:white;
+    color:#ff4d6d;
+}
+
+#no{
+    background:#ff4d6d;
+    color:white;
+    position:absolute;
+}
+
+.corazon{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(110vh);}
+}
+
+#mensajeFinal{
+    display:none;
+    font-size:22px;
+    margin-top:15px;
+    animation:aparecer 1s ease forwards;
+}
+
+@keyframes aparecer{
+    from{opacity:0;transform:scale(0.5);}
+    to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Música automática en loop -->
+<audio id="musica" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="contenedor">
+
+<img src="foto.jpeg" class="imagen-romantica">
+
+<h1>Lissette Fernanda Arevalo Goya 💖</h1>
+
+<p>Mi amor… quiero disculparme por mi manera de ser.</p>
+<p>Sé que a veces me porto mal, pero te amo con todo mi corazón 🥺❤️</p>
+<p>No quiero lastimarte jamás.</p>
+<p>Eres lo más hermoso que me ha pasado en la vida.</p>
+<p>Quiero estar contigo siempre.</p>
+
+<h2>¿Quieres ser mi San Valentín para siempre… y mi futura esposa? 💍</h2>
+
+<div class="botones">
+    <button id="si" onclick="aceptar()">Sí 💖</button>
+    <button id="no" onclick="rechazar()">No 😢</button>
+</div>
+
+<div id="mensajeFinal">
+    💍 ¡SABÍA QUE DIRÍAS QUE SÍ! 💖<br>
+    Prometo amarte todos los días de mi vida ❤️✨
+</div>
+
+</div>
+
+<script>
+let tamañoSi=16;
+
+// Forzar reproducción si el navegador bloquea autoplay
+window.addEventListener("click", function(){
+    document.getElementById("musica").play();
+});
+
+function aceptar(){
+    document.getElementById("no").style.display="none";
+    document.getElementById("mensajeFinal").style.display="block";
+    for(let i=0;i<150;i++){
+        setTimeout(lluvia,i*40);
+    }
+}
+
+function rechazar(){
+    let noBtn=document.getElementById("no");
+    noBtn.style.top=Math.random()*80+"px";
+    noBtn.style.left=Math.random()*200+"px";
+    tamañoSi+=5;
+    document.getElementById("si").style.fontSize=tamañoSi+"px";
+}
+
+function lluvia(){
+    const corazon=document.createElement("div");
+    corazon.className="corazon";
+    corazon.innerHTML="❤️";
+    corazon.style.left=Math.random()*100+"vw";
+    corazon.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(corazon);
+    setTimeout(()=>{corazon.remove();},5000);
+}
+
+setInterval(lluvia,700);
+</script>
+
+</body>
+</html>
